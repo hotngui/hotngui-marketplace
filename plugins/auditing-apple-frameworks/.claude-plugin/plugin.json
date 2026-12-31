@@ -1,5 +1,6 @@
 {
   "name": "auditing-apple-frameworks",
+  "version": "1.0.0",
   "description": "Finds custom code in a Swift or Xcode project that an Apple framework could replace, and writes a report with evidence.",
   "author": {
     "name": "Joey Jarosz",
