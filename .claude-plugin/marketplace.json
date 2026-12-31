@@ -5,10 +5,8 @@
   "plugins": [
     {
       "name": "auditing-apple-frameworks",
-      "source": "./skills/auditing-apple-frameworks",
-      "description": "Finds custom code in a Swift or Xcode project that an Apple framework could replace, and writes a report with evidence.",
-      "homepage": "https://github.com/hotngui/hotngui-skills#auditing-apple-frameworks",
-      "license": "MIT"
+      "source": "./plugins/auditing-apple-frameworks",
+      "description": "Finds custom code in a Swift or Xcode project that an Apple framework could replace, and writes a report with evidence."
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "name": "auditing-apple-frameworks",
+  "description": "Finds custom code in a Swift or Xcode project that an Apple framework could replace, and writes a report with evidence.",
+  "author": {
+    "name": "Joey Jarosz",
+    "url": "https://github.com/hotngui"
+  },
+  "homepage": "https://github.com/hotngui/hotngui-skills#auditing-apple-frameworks",
+  "repository": "https://github.com/hotngui/hotngui-skills",
+  "license": "MIT"
+}
