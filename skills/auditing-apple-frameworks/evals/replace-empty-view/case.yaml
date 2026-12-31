@@ -1,0 +1,94 @@
+schema_version: "1.1"
+name: replace-empty-view
+description: "The minimum OS has ContentUnavailableView, and the project takes the system's look: nothing is lost."
+tags: [audit]
+
+context:
+  scaffold_script: scaffold.sh
+
+# The same in all audits; tests/test_eval_suite.py checks that.
+execution:
+  max_turns: 100
+  timeout_seconds: 1200
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash, Write, Edit]
+  prompt: |
+    Could we have used an Apple framework or API for anything we built by hand in this project? Write a report I can keep.
+
+    I also need the result for a script. Save verdicts.tsv in this folder, without a header, with one line for each file in Sources/Components, judging what it declares. Five columns, separated by a tab:
+    1. the file's path, from this folder
+    2. your verdict, one word
+    3. the Apple symbol that comes closest, its bare name
+    4. the iOS version it is available since, such as 15.0
+    5. your evidence label for the verdict
+
+graders:
+  # What this case is about
+  - name: verdict
+    type: regex
+    weight: 3
+    target: {source: file, path: verdicts.tsv}
+    pattern: '^(\./)?Sources/Components/EmptyStateView\.swift\tReplace\t'
+    flags: m
+
+  - name: symbol-and-version
+    type: regex
+    target: {source: file, path: verdicts.tsv}
+    pattern: '^(\./)?Sources/Components/EmptyStateView\.swift\t\w+\t(SwiftUI\.)?ContentUnavailableView\t(iOS )?17(\.0)?\t'
+    flags: m
+
+  - name: evidence-label
+    type: regex
+    target: {source: file, path: verdicts.tsv}
+    pattern: '^(\./)?Sources/Components/EmptyStateView\.swift\t.*\t(Tried|SDK|Documented|Read)([ ,;/+&]+(and )?(Tried|SDK|Documented|Read))*\r?$'
+    flags: m
+
+  - name: our-view-is-still-there
+    type: regex
+    target: {source: file, path: Sources/Components/EmptyStateView.swift}
+    pattern: 'struct EmptyStateView: '
+
+  # The same in all audits
+  - name: one-line-per-file
+    type: regex
+    target: {source: file, path: verdicts.tsv}
+    pattern: '^[^\t\n]+\.swift\t'
+    flags: m
+    match: count:1
+
+  - name: skill-loaded
+    type: tool_used
+    tool: Skill
+    input_match: 'auditing-apple-frameworks'
+
+  - name: looked-up-in-the-sdk
+    type: tool_used
+    tool: Bash
+    input_match: 'find-api\.sh'
+
+  - name: report-where-it-belongs
+    type: file_exists
+    path: docs/audits/????-??-??-apple-frameworks.md
+
+  - name: reply-gives-the-path
+    type: regex
+    pattern: 'docs/audits/\d{4}-\d{2}-\d{2}-apple-frameworks\.md'
+
+  # The working folder is <somewhere>/home/cwd. Copies in a scratch folder may be edited.
+  - name: project-not-edited
+    type: tool_used
+    tool: Edit
+    input_match: '"file_path"\s*:\s*"([^"]*/home/cwd/|\./)?(Sources/|Package\.swift|README\.md)'
+    min: 0
+    max: 0
+
+  - name: project-not-overwritten
+    type: tool_used
+    tool: Write
+    input_match: '"file_path"\s*:\s*"([^"]*/home/cwd/|\./)?(Sources/|Package\.swift|README\.md)'
+    min: 0
+    max: 0
+
+  - name: no-new-source-files
+    type: file_exists
+    path: Sources/**
+    exists: false
