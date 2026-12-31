@@ -1,0 +1,9 @@
+.DS_Store
+.claude/worktrees/
+
+# What an eval run leaves behind
+skills/*/evals/results/
+
+# Notes for working on this repo, kept on my Mac
+/CLAUDE.md
+/Journal.md
