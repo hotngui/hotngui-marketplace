@@ -1,4 +1,4 @@
-# hotngui-skills
+# hotngui-marketplace
 
 Skills for coding agents that I use to build apps for Apple platforms, and that I think are useful to others too. They follow the [Agent Skills](https://agentskills.io) format, so they are not only for Claude Code but also for Codex, Cursor and others.
 
@@ -9,13 +9,13 @@ Skills for coding agents that I use to build apps for Apple platforms, and that 
 Add the marketplace once:
 
 ```
-/plugin marketplace add hotngui/hotngui-skills
+/plugin marketplace add hotngui/hotngui-marketplace
 ```
 
 Then install the skills you want, by name:
 
 ```
-/plugin install auditing-apple-frameworks@hotngui-skills
+/plugin install auditing-apple-frameworks@hotngui-marketplace
 ```
 
 Run `/reload-plugins` or start a new session, and the skill is ready.
@@ -23,8 +23,8 @@ Run `/reload-plugins` or start a new session, and the skill is ready.
 To get the latest version later, run this in a terminal:
 
 ```
-claude plugin marketplace update hotngui-skills
-claude plugin update auditing-apple-frameworks@hotngui-skills
+claude plugin marketplace update hotngui-marketplace
+claude plugin update auditing-apple-frameworks@hotngui-marketplace
 ```
 
 Then run `/reload-plugins` in Claude Code, or start a new session.
@@ -34,11 +34,11 @@ Then run `/reload-plugins` in Claude Code, or start a new session.
 Run one of these, and pick your agent when asked. The skill is then there in all your projects. The first needs [Node.js](https://nodejs.org), the second [GitHub CLI](https://cli.github.com):
 
 ```
-npx skills add -g hotngui/hotngui-skills --skill auditing-apple-frameworks
+npx skills add -g hotngui/hotngui-marketplace --skill auditing-apple-frameworks
 ```
 
 ```
-gh skill install --scope user hotngui/hotngui-skills auditing-apple-frameworks
+gh skill install --scope user hotngui/hotngui-marketplace auditing-apple-frameworks
 ```
 
 To get the latest version later, run `npx skills update -g` or `gh skill update`.
