@@ -27,6 +27,8 @@ claude plugin marketplace update hotngui-skills
 claude plugin update auditing-apple-frameworks@hotngui-skills
 ```
 
+Then run `/reload-plugins` in Claude Code, or start a new session.
+
 ### Codex, Cursor and other agents
 
 Run one of these, and pick your agent when asked. The skill is then there in all your projects. The first needs [Node.js](https://nodejs.org), the second [GitHub CLI](https://cli.github.com):
