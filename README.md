@@ -29,17 +29,17 @@ claude plugin update auditing-apple-frameworks@hotngui-skills
 
 ### Codex, Cursor and other agents
 
-Run one of these in your project's folder, and pick your agent when asked. The first needs [Node.js](https://nodejs.org), the second [GitHub CLI](https://cli.github.com):
+Run one of these, and pick your agent when asked. The skill is then there in all your projects. The first needs [Node.js](https://nodejs.org), the second [GitHub CLI](https://cli.github.com):
 
 ```
-npx skills add hotngui/hotngui-skills --skill auditing-apple-frameworks
+npx skills add -g hotngui/hotngui-skills --skill auditing-apple-frameworks
 ```
 
 ```
-gh skill install hotngui/hotngui-skills auditing-apple-frameworks
+gh skill install --scope user hotngui/hotngui-skills auditing-apple-frameworks
 ```
 
-To get the latest version later, run `npx skills update` or `gh skill update`.
+To get the latest version later, run `npx skills update -g` or `gh skill update`.
 
 ## Skills
 
