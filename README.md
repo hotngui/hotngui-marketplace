@@ -60,7 +60,7 @@ or, in Claude Code, start it by name with `/auditing-apple-frameworks:auditing-a
 
 For each piece of custom code the report says **Replace**, **Consider** or **Keep**, names the Apple API and the OS version it needs, and says what you would lose. Your code is not changed.
 
-You need a Mac with Xcode, because the skill looks APIs up in the installed SDK. So far it has only been tested with Claude.
+You need a Mac with Xcode, because the skill looks APIs up in the installed SDK. It has been tested with Claude and, on small sample projects, with Codex.
 
 ## Contributing
 
